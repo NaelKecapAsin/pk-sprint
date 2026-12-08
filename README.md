@@ -2,7 +2,7 @@
 
 Latihan penalaran kuantitatif bergaya UTBK: 10 soal dalam 10 menit. Soal dibuat otomatis oleh program, jadi tidak pernah habis dan tidak menyalin soal asli.
 
-**Main:** (isi dengan link GitHub Pages Anda)
+**Main:**  https://naelkecapasin.github.io/pk-sprint/
 
 ## Menjalankan
 Buka `index.html` di browser, atau jalankan `python -m http.server 8000`. Tes generator soal: `node tests.js`.
