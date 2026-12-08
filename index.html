@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PK Sprint: latihan penalaran kuantitatif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section id="home" class="screen">
+      <h1>PK<br><span class="hl">Sprint</span></h1>
+      <p class="lead">10 soal penalaran kuantitatif, 10 menit. Soal diacak otomatis, jadi tidak pernah habis, pokoke kerefill trus soale.</p>
+      <ul class="facts">
+        <li><b>Banding P dan Q</b> <span>25% dari 480 lawan 40% dari 300</span></li>
+        <li><b>Barisan angka</b> <span>3, 7, 11, 15, ...</span></li>
+        <li><b>Diskon bertingkat</b> <span>diskon 20% lalu 10%</span></li>
+      </ul>
+      <button id="start" class="primary" type="button">Mulai sprint</button>
+      <p class="note">Digarap seng tenanan ben biji PK ne josjiss.</p>
+    </section>
+
+    <section id="quiz" class="screen" hidden>
+      <div class="bar">
+        <span id="count"></span>
+        <span id="timer" role="timer">10:00</span>
+      </div>
+      <ol id="dots" aria-hidden="true"></ol>
+      <p id="qtext"></p>
+      <div id="opts"></div>
+      <button id="next" class="primary" type="button"></button>
+    </section>
+
+    <section id="result" class="screen" hidden>
+      <h2>Hasil sprint</h2>
+      <p id="score"></p>
+      <p id="summary"></p>
+      <button id="again" class="primary" type="button">Main lagi</button>
+      <ol id="review"></ol>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
