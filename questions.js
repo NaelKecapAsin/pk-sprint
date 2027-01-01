@@ -104,12 +104,37 @@ function genDiscount(r) {
     rp);
 }
 
-const GENERATORS = { banding: genCompare, barisan: genSequence, diskon: genDiscount };
+function genAverage(r) {
+  const n = r.int(4, 9), lama = r.int(50, 70), naik = r.int(1, 3);
+  const baru = lama + naik;
+  const nilai = baru * (n + 1) - lama * n;
+  return numericQuestion(r,
+    `Rata-rata nilai ${n} siswa adalah ${lama}. Setelah 1 siswa bergabung, rata-ratanya menjadi ${baru}. Berapa nilai siswa baru itu?`,
+    nilai, [baru, baru + naik, nilai - naik, nilai + naik],
+    `Jumlah nilai baru dikurangi jumlah lama: ${n + 1} × ${baru} - ${n} × ${lama} = ${nilai}.`);
+}
 
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+const pecahan = (a, b) => `${a / gcd(a, b)}/${b / gcd(a, b)}`;
+
+function genProbability(r) {
+  const m = r.int(2, 6), b = r.int(2, 6), n = m + b;
+  const total = n * (n - 1);
+  const benar = pecahan(m * (m - 1), total);
+  const set = new Set([benar, pecahan(m * m, n * n), pecahan(m, n), pecahan(m - 1, n - 1)]);
+  while (set.size < 5) set.add(pecahan(r.int(1, total - 1), total));
+  const options = r.shuffle([...set]);
+  return {
+    text: `Sebuah kantong berisi ${m} bola merah dan ${b} bola biru. Dua bola diambil sekaligus. Berapa peluang keduanya merah?`,
+    options, answer: options.indexOf(benar),
+    explain: `Peluang bola pertama merah ${m}/${n}, lalu bola kedua ${m - 1}/${n - 1}. Hasil kalinya ${benar}.`,
+  };
+}
+
+const GENERATORS = { banding: genCompare, barisan: genSequence, diskon: genDiscount, rata: genAverage, peluang: genProbability };
 function generateSet(seed, n = 10) {
   const r = makeRng(seed);
-  const plan = r.shuffle(['banding', 'banding', 'banding', 'banding', 'barisan', 'barisan', 'barisan', 'diskon', 'diskon', 'diskon']);
-  return plan.slice(0, n).map((type) => ({ type, ...GENERATORS[type](r) }));
+  const plan = r.shuffle(['banding', 'banding', 'banding', 'barisan', 'barisan', 'diskon', 'diskon', 'rata', 'rata', 'peluang']);  return plan.slice(0, n).map((type) => ({ type, ...GENERATORS[type](r) }));
 }
 
 if (typeof module !== 'undefined') module.exports = { makeRng, generateSet };
